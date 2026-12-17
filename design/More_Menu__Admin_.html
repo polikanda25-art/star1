@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>More Menu (Admin) — Happy Mart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="77adcab4b5bf8b13===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-green': '#0B6E4F',
+        'accent-orange': '#F28C28',
+        'light-primary': '#0B6E4F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F4EB',
+        'light-on-primary-container': '#003826',
+        'light-secondary': '#F28C28',
+        'light-on-secondary': '#2F1500',
+        'light-secondary-container': '#FFEDE3',
+        'light-on-secondary-container': '#4D2600',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EDF2EE',
+        'light-surface-container-low': '#F8FEF9',
+        'light-surface-container': '#EDF2EE',
+        'light-surface-container-high': '#DEE4E0',
+        'light-on-surface': '#171D1B',
+        'light-on-surface-variant': '#424845',
+        'light-outline': '#727875',
+        'light-outline-variant': '#C2C8C4',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEA',
+        'light-on-error-container': '#690005',
+        'light-warning': '#B56100',
+        'light-on-warning': '#060606',
+        'light-warning-container': '#FFEDE3',
+        'light-on-warning-container': '#4D2600',
+        'light-success': '#0B6E4F',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#E8F4EB',
+        'light-on-success-container': '#003826',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col pb-24">
+    <!-- Top Corporate Bar (Shared App Shell) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-light-on-primary" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="6" y="10" width="28" height="22" rx="4" stroke="currentColor" stroke-width="3"></rect>
+            <path d="M14 21L18.5 25.5L27 16.5" stroke="#F28C28" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-tight">Happy Mart</span>
+          <div class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Rajesh Kulkarni</span>
+            <span data-component-id="badge-role-admin" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+              <span data-design-text-token="label-sm">Admin</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-light-secondary border-2 border-light-surface" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <!-- Main Body -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <div>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Admin Workspace</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Operations, inventory approvals, and staff controls</p>
+      </div>
+
+      <!-- Admin Menu Items -->
+      <section aria-label="Admin menu options" class="flex flex-col gap-gutter-sm">
+        <a href="#dashboard" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">analytics</span>
+            </div>
+            <div>
+              <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Dashboard</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Revenue, margins &amp; regional KPIs</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-light-outline" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#restock" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+            </div>
+            <div>
+              <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Restock</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">Log incoming stock &amp; unit purchase cost</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-light-outline" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#returns-approval" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-md bg-light-warning-container text-light-on-warning-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span>
+            </div>
+            <div>
+              <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Returns Approval</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">Review credit return claims from staff</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-5 px-gutter-xs rounded-full bg-light-error text-light-on-error font-label text-label-sm tabular-nums">5</span>
+            <span class="material-symbols-outlined text-title-lg text-light-outline" aria-hidden="true">chevron_right</span>
+          </div>
+        </a>
+
+        <a href="#clients" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+            </div>
+            <div>
+              <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Clients</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Shops, hotels &amp; office GST accounts</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-light-outline" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#users" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-md bg-light-surface-container text-light-on-surface flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">manage_accounts</span>
+            </div>
+            <div>
+              <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Users</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Manage Admin &amp; Service staff roles</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-light-outline" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#settings" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-md bg-light-surface-container text-light-on-surface flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            </div>
+            <div>
+              <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Settings</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Warehouse zones, GST &amp; alert thresholds</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-light-outline" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (Shared App Shell) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface border-t border-light-outline-variant px-gutter-sm py-gutter-xs">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="#home" class="flex flex-col items-center justify-center py-gutter-xs gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#products" class="flex flex-col items-center justify-center py-gutter-xs gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Products</span>
+          </a>
+        </li>
+        <li>
+          <a href="#orders" class="flex flex-col items-center justify-center py-gutter-xs gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Orders</span>
+          </a>
+        </li>
+        <li>
+          <a href="#more" aria-current="page" class="flex flex-col items-center justify-center py-gutter-xs gap-gutter-xs text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">More</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+
+</body></html>

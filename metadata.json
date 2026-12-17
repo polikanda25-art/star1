@@ -1,0 +1,6 @@
+{
+  "name": "Happy Mart",
+  "description": "B2B wholesale ordering, warehouse inventory, invoicing, and credit returns hub for Admin and Field Service staff.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

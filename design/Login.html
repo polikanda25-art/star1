@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Happy Mart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="77adcab4b5bf8b13===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-green': '#0B6E4F',
+        'accent-orange': '#F28C28',
+        'light-primary': '#0B6E4F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F4EB',
+        'light-on-primary-container': '#003826',
+        'light-secondary': '#F28C28',
+        'light-on-secondary': '#2F1500',
+        'light-secondary-container': '#FFEDE3',
+        'light-on-secondary-container': '#4D2600',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EDF2EE',
+        'light-surface-container-low': '#F8FEF9',
+        'light-surface-container': '#EDF2EE',
+        'light-surface-container-high': '#DEE4E0',
+        'light-on-surface': '#171D1B',
+        'light-on-surface-variant': '#424845',
+        'light-outline': '#727875',
+        'light-outline-variant': '#C2C8C4',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEA',
+        'light-on-error-container': '#690005',
+        'light-warning': '#B56100',
+        'light-on-warning': '#060606',
+        'light-warning-container': '#FFEDE3',
+        'light-on-warning-container': '#4D2600',
+        'light-success': '#0B6E4F',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#E8F4EB',
+        'light-on-success-container': '#003826',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <main class="min-h-screen flex flex-col justify-between px-gutter-xl py-section bg-light-surface">
+    <!-- Top Corporate Brand Header -->
+    <div class="pt-gutter-xl flex flex-col items-center text-center gap-gutter-lg">
+      <!-- Happy Mart Logo Mark -->
+      <div class="w-20 h-20 rounded-xl bg-light-primary flex items-center justify-center shadow-sm">
+        <svg class="w-11 h-11 text-light-on-primary" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="6" y="10" width="28" height="22" rx="4" stroke="currentColor" stroke-width="2.5"></rect>
+          <path d="M13 10V8C13 5.79086 14.7909 4 17 4H23C25.2091 4 27 5.79086 27 8V10" stroke="currentColor" stroke-width="2.5"></path>
+          <path d="M14 21L18.5 25.5L27 16.5" stroke="#F28C28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="display-md-mobile" class="font-headline text-display-md-mobile text-light-on-surface tracking-tight">
+          Happy Mart
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-xs text-pretty">
+          B2B Wholesale Ordering &amp; Inventory Hub for Staff
+        </p>
+      </div>
+    </div>
+
+    <!-- Centered Sign-In Card -->
+    <section class="w-full max-w-sm mx-auto bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-wider">
+          Staff Portal
+        </span>
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+          Sign in to your workspace
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Use your verified Happy Mart corporate Google account to access Admin or Field Service tools.
+        </p>
+      </div>
+
+      <!-- Google Sign-In Button -->
+      <button data-component-id="button-google-sso" data-component-type="button" data-component-variant="tertiary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-md bg-light-surface text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-md rounded-md font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary active:scale-[0.99]">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.54-5.17 3.54-8.97z"></path>
+          <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96h-3.98v3.14C3.515 21.3 7.565 24 12.255 24z"></path>
+          <path fill="#FBBC05" d="M5.535 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62h-3.98C.735 8.24.255 10.07.255 12s.48 3.76 1.3 5.38l3.98-3.14z"></path>
+          <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0 7.565 0 3.515 2.7 1.555 6.62l3.98 3.14c.95-2.85 3.6-4.96 6.72-4.96z"></path>
+        </svg>
+        <span data-design-text-token="label-lg">Sign in with Google</span>
+      </button>
+
+      <!-- Role Access Info -->
+      <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Role auto-assigned</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span data-component-id="badge-role-admin" data-component-type="badge" data-component-variant="status" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">Admin</span>
+          </span>
+          <span data-component-id="badge-role-service" data-component-type="badge" data-component-variant="status" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">
+            <span data-design-text-token="label-sm">Service</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Corporate Footer Note -->
+    <footer class="text-center flex flex-col gap-gutter-xs pb-gutter-md">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+        Supplying Shops, Hotels &amp; Offices across India
+      </p>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline">
+        Happy Mart Enterprise · v4.2
+      </p>
+    </footer>
+  </main>
+
+
+</body></html>

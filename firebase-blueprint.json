@@ -1,0 +1,267 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted marker document granting Admin RBAC privileges to a staff UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 200 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "grantedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Staff member profile and territory assignment. Restricted to owner and admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 200 },
+        "photoURL": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "role": { "type": "string", "enum": ["admin", "service"], "maxLength": 16 },
+        "territory": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "zone": { "type": "string", "enum": ["All", "North", "South", "West"], "maxLength": 16 },
+        "monthlyQuota": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "role", "territory", "zone", "monthlyQuota", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Wholesale catalogue SKU visible to active staff without cost-price margins.",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "shortName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 0, "maxLength": 600 },
+        "category": { "type": "string", "enum": ["Grains & Pulses", "Cooking Oils", "Cleaning & Home"], "maxLength": 40 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "unitPlural": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "price": { "type": "number" },
+        "gstRate": { "type": "number", "enum": [0, 5, 12, 18, 28] },
+        "moq": { "type": "integer" },
+        "stock": { "type": "integer" },
+        "targetStock": { "type": "integer" },
+        "criticalThreshold": { "type": "integer" },
+        "lowThreshold": { "type": "integer" },
+        "region": { "type": "string", "enum": ["All", "North", "South", "West"], "maxLength": 16 },
+        "shelfLife": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "hsnCode": { "type": "string", "minLength": 4, "maxLength": 16, "pattern": "^[0-9]+$" },
+        "imageUrl": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "active": { "type": "boolean" },
+        "lastOrderId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sku", "name", "shortName", "description", "category", "unit", "unitPlural", "price", "gstRate", "moq", "stock", "targetStock", "criticalThreshold", "lowThreshold", "region", "shelfLife", "hsnCode", "imageUrl", "active", "lastOrderId", "createdAt", "updatedAt"]
+    },
+    "ProductCosting": {
+      "title": "ProductCosting",
+      "description": "Admin-only supplier cost price and margin tracking for a product.",
+      "type": "object",
+      "properties": {
+        "costPrice": { "type": "number" },
+        "lastBatchCost": { "type": "number" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["costPrice", "lastBatchCost", "updatedBy", "updatedAt"]
+    },
+    "RestockEntry": {
+      "title": "RestockEntry",
+      "description": "Immutable Admin log entry for incoming warehouse stock.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "sku": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "quantity": { "type": "integer" },
+        "unitCost": { "type": "number" },
+        "totalValue": { "type": "number" },
+        "zone": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdByName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "sku", "quantity", "unitCost", "totalValue", "zone", "createdBy", "createdByName", "createdAt"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "B2B wholesale buyer account (shop, hotel, or office).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "legalName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "type": { "type": "string", "enum": ["Shop", "Hotel", "Office"], "maxLength": 16 },
+        "zone": { "type": "string", "enum": ["North", "South", "West"], "maxLength": 16 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "address": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "gstin": { "type": "string", "minLength": 10, "maxLength": 20, "pattern": "^[A-Z0-9]+$" },
+        "creditLimit": { "type": "number" },
+        "creditUsed": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "legalName", "type", "zone", "city", "address", "gstin", "creditLimit", "creditUsed", "active", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Wholesale B2B order header with invoice reference and GST totals.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "invoiceNumber": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "clientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "clientLegalName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "clientType": { "type": "string", "enum": ["Shop", "Hotel", "Office"], "maxLength": 16 },
+        "clientZone": { "type": "string", "enum": ["North", "South", "West"], "maxLength": 16 },
+        "clientAddress": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "clientGstin": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "status": { "type": "string", "enum": ["Pending", "Packed", "Dispatched", "Delivered", "Cancelled"], "maxLength": 20 },
+        "itemCount": { "type": "integer" },
+        "subtotal": { "type": "number" },
+        "gstTotal": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdByName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "issuedLabel": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "invoiceNumber", "clientId", "clientName", "clientLegalName", "clientType", "clientZone", "clientAddress", "clientGstin", "status", "itemCount", "subtotal", "gstTotal", "grandTotal", "createdBy", "createdByName", "issuedLabel", "createdAt", "updatedAt"]
+    },
+    "OrderLineItem": {
+      "title": "OrderLineItem",
+      "description": "Individual product line item inside an order subcollection.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "productName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "quantity": { "type": "integer" },
+        "unitPrice": { "type": "number" },
+        "gstRate": { "type": "number", "enum": [0, 5, 12, 18, 28] },
+        "lineSubtotal": { "type": "number" },
+        "lineGst": { "type": "number" },
+        "lineTotal": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "productId", "sku", "productName", "unit", "quantity", "unitPrice", "gstRate", "lineSubtotal", "lineGst", "lineTotal", "createdAt"]
+    },
+    "ReturnRequest": {
+      "title": "ReturnRequest",
+      "description": "Credit return claim submitted by staff and approved or rejected by an admin.",
+      "type": "object",
+      "properties": {
+        "returnNumber": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "clientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "sku": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "quantity": { "type": "integer" },
+        "unitPrice": { "type": "number" },
+        "gstRate": { "type": "number", "enum": [0, 5, 12, 18, 28] },
+        "creditExclGst": { "type": "number" },
+        "creditTotal": { "type": "number" },
+        "reason": { "type": "string", "enum": ["Damaged / Leaking Packaging", "Short Expiry Window", "Wrong SKU Delivered", "Client Over-Order"], "maxLength": 64 },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 800 },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"], "maxLength": 16 },
+        "requestedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestedByName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "reviewedBy": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "reviewedByName": { "type": "string", "minLength": 0, "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["returnNumber", "orderId", "orderNumber", "clientId", "clientName", "productId", "productName", "sku", "unit", "quantity", "unitPrice", "gstRate", "creditExclGst", "creditTotal", "reason", "notes", "status", "requestedBy", "requestedByName", "reviewedBy", "reviewedByName", "createdAt", "updatedAt"]
+    },
+    "WorkspaceSettings": {
+      "title": "WorkspaceSettings",
+      "description": "Company GSTIN, alert thresholds, and regional sales targets.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "gstin": { "type": "string", "minLength": 10, "maxLength": 20, "pattern": "^[A-Z0-9]+$" },
+        "dailySalesTarget": { "type": "number" },
+        "defaultCriticalThreshold": { "type": "integer" },
+        "defaultLowThreshold": { "type": "integer" },
+        "westTargetLakhs": { "type": "number" },
+        "northTargetLakhs": { "type": "number" },
+        "southTargetLakhs": { "type": "number" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyName", "gstin", "dailySalesTarget", "defaultCriticalThreshold", "defaultLowThreshold", "westTargetLakhs", "northTargetLakhs", "southTargetLakhs", "updatedBy", "updatedAt"]
+    },
+    "SeedSentinel": {
+      "title": "SeedSentinel",
+      "description": "One-time marker recording that an admin explicitly loaded starter data.",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "seededBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seeded", "seededBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role membership documents keyed by Firebase Auth UID."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Staff user profiles keyed by Firebase Auth UID."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Wholesale catalogue SKU documents."
+    },
+    "/products/{productId}/costing/{docId}": {
+      "schema": { "$ref": "#/entities/ProductCosting" },
+      "description": "Admin-only supplier cost price and margin document (main)."
+    },
+    "/restocks/{restockId}": {
+      "schema": { "$ref": "#/entities/RestockEntry" },
+      "description": "Immutable warehouse restock logs."
+    },
+    "/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/Client" },
+      "description": "B2B business client accounts."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Wholesale order headers."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderLineItem" },
+      "description": "Line items belonging to a specific wholesale order."
+    },
+    "/returns/{returnId}": {
+      "schema": { "$ref": "#/entities/ReturnRequest" },
+      "description": "Credit return requests submitted by staff."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSettings" },
+      "description": "Global workspace configuration (workspace)."
+    },
+    "/meta/{metaId}": {
+      "schema": { "$ref": "#/entities/SeedSentinel" },
+      "description": "Admin-only starter data sentinel documents."
+    }
+  }
+}

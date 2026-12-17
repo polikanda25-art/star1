@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Detail — Happy Mart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="77adcab4b5bf8b13===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-green': '#0B6E4F',
+        'accent-orange': '#F28C28',
+        'light-primary': '#0B6E4F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F4EB',
+        'light-on-primary-container': '#003826',
+        'light-secondary': '#F28C28',
+        'light-on-secondary': '#2F1500',
+        'light-secondary-container': '#FFEDE3',
+        'light-on-secondary-container': '#4D2600',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EDF2EE',
+        'light-surface-container-low': '#F8FEF9',
+        'light-surface-container': '#EDF2EE',
+        'light-surface-container-high': '#DEE4E0',
+        'light-on-surface': '#171D1B',
+        'light-on-surface-variant': '#424845',
+        'light-outline': '#727875',
+        'light-outline-variant': '#C2C8C4',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEA',
+        'light-on-error-container': '#690005',
+        'light-warning': '#B56100',
+        'light-on-warning': '#060606',
+        'light-warning-container': '#FFEDE3',
+        'light-on-warning-container': '#4D2600',
+        'light-success': '#0B6E4F',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#E8F4EB',
+        'light-on-success-container': '#003826',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col pb-24">
+    <!-- Contextual Detail Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#products" aria-label="Back to catalogue" class="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-light-surface-container text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Product Detail</h1>
+      </div>
+      <span data-component-id="badge-role-admin" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+        <span data-design-text-token="label-sm">Admin</span>
+      </span>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Large Product Image -->
+      <div class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col items-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD29dDT2HWV_GV2sOBkPSPz1RYrR0G9UPUyHyGdakOG2mX8DhdVx8QbixHI8bgWnbTn8nNqcOYp18813264qWdR0-3PBkxiJXQqb_qutFmUTsTNyOCZoGhFiO79UEYxSONLi7RPzJW94eRv8YyLk90n01G-xoSgAoegZTTJs4IK1ZOxXTwrn9tmf6nXHy1XJ3ynPkszyx4uJtVLizMAlIDB14DrJZzYrYYtFGtytdsmTaAr3pobjvII_G0FLfvawQ" alt="Fortune Sunlite Refined Sunflower Oil 15L Tin" class="w-full h-56 object-contain rounded-md" data-stitch-original-src="92d02da5b6b5c907===../../images/product_sunflower_oil.jpg">
+      </div>
+
+      <!-- Title, SKU & B2B Price -->
+      <section class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">SKU: HM-OIL-208</span>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface mt-gutter-xs">Fortune Sunlite Refined Sunflower Oil (15L Tin)</h2>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm shrink-0">Critical</span>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Commercial-grade refined sunflower oil packed in food-safe 15-litre tamper-evident metal tins for hotels, restaurants, and retail grocers.
+        </p>
+
+        <!-- B2B Price, GST %, MOQ Grid -->
+        <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">B2B Price</span>
+            <span data-design-text-token="title-lg" class="font-body text-title-lg text-light-primary tabular-nums">₹2,180</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">GST %</span>
+            <span data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface tabular-nums">5%</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Min Order Qty</span>
+            <span data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface tabular-nums">4 Tins</span>
+          </div>
+        </div>
+
+        <!-- Attributes -->
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Category</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Cooking Oils</p>
+          </div>
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Warehouse Zone</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">All Regions (N/S/W)</p>
+          </div>
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Shelf Life</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">9 Months</p>
+          </div>
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">HSN Code</span>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">15121910</p>
+          </div>
+        </div>
+
+        <!-- Stock Bar -->
+        <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Warehouse Stock Level</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-error tabular-nums">6 / 50 Tins (12%)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+            <div class="h-full bg-light-error rounded-full w-[12%]"></div>
+          </div>
+        </div>
+
+        <!-- Add to Order CTA -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md rounded-md font-label text-label-lg hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+          <span data-design-text-token="label-lg">Add to Order</span>
+        </button>
+      </section>
+
+      <!-- Admin-Only Section -->
+      <section aria-label="Admin pricing and restock controls" class="bg-light-primary-container border border-light-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-light-on-primary-container" aria-hidden="true">admin_panel_settings</span>
+            <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-primary-container">Admin Margin &amp; Restock</h3>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Admin Only</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md bg-light-surface rounded-md p-gutter-md border border-light-outline-variant">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Cost Price</span>
+            <span data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface tabular-nums">₹1,840</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Gross Margin %</span>
+            <span data-design-text-token="title-lg" class="font-body text-title-lg text-light-primary tabular-nums">15.6% (₹340)</span>
+          </div>
+        </div>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md rounded-md font-label text-label-lg hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+          <span data-design-text-token="label-lg">Restock</span>
+        </button>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

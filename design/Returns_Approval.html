@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Returns Approval — Happy Mart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="77adcab4b5bf8b13===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-green': '#0B6E4F',
+        'accent-orange': '#F28C28',
+        'light-primary': '#0B6E4F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F4EB',
+        'light-on-primary-container': '#003826',
+        'light-secondary': '#F28C28',
+        'light-on-secondary': '#2F1500',
+        'light-secondary-container': '#FFEDE3',
+        'light-on-secondary-container': '#4D2600',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EDF2EE',
+        'light-surface-container-low': '#F8FEF9',
+        'light-surface-container': '#EDF2EE',
+        'light-surface-container-high': '#DEE4E0',
+        'light-on-surface': '#171D1B',
+        'light-on-surface-variant': '#424845',
+        'light-outline': '#727875',
+        'light-outline-variant': '#C2C8C4',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEA',
+        'light-on-error-container': '#690005',
+        'light-warning': '#B56100',
+        'light-on-warning': '#060606',
+        'light-warning-container': '#FFEDE3',
+        'light-on-warning-container': '#4D2600',
+        'light-success': '#0B6E4F',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#E8F4EB',
+        'light-on-success-container': '#003826',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col pb-12">
+    <!-- Contextual Admin Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#more-admin" aria-label="Back to Admin menu" class="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-light-surface-container text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Returns Approval</h1>
+      </div>
+      <span data-component-id="badge-role-admin" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+        <span data-design-text-token="label-sm">Admin</span>
+      </span>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+      <!-- Pending Summary Banner -->
+      <div class="bg-light-warning-container border border-light-warning rounded-md p-gutter-md flex items-center justify-between">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-warning-container">5 Pending Claims</span>
+        <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-warning-container tabular-nums">₹38,200 Total</span>
+      </div>
+
+      <!-- Claim 1 -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Sri Lakshmi Kirana</h2>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">RET-2026-0412 · By Ananya D.</p>
+          </div>
+          <span class="bg-light-warning-container text-light-on-warning-container px-gutter-sm py-0.5 rounded-full font-label text-label-sm">Pending</span>
+        </header>
+        <div class="flex flex-col gap-gutter-xs">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">4× Fortune Oil 15L Tin · Damaged carton</p>
+          <p data-design-text-token="title-md" class="font-body text-title-md text-light-primary tabular-nums">Credit: ₹9,156</p>
+        </div>
+        <footer class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+          <button type="button" class="flex-1 bg-light-primary text-light-on-primary py-gutter-sm px-gutter-md rounded-md font-label text-label-lg">
+            <span data-design-text-token="label-lg">Approve Credit</span>
+          </button>
+          <button type="button" class="flex-1 bg-light-surface text-light-error border border-light-outline-variant py-gutter-sm px-gutter-md rounded-md font-label text-label-lg">
+            <span data-design-text-token="label-lg">Reject</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Claim 2 -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Hotel Orchid Residency</h2>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">RET-2026-0411 · By Vikram S.</p>
+          </div>
+          <span class="bg-light-warning-container text-light-on-warning-container px-gutter-sm py-0.5 rounded-full font-label text-label-sm">Pending</span>
+        </header>
+        <div class="flex flex-col gap-gutter-xs">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">3× Tata Toor Dal 30kg · Wrong SKU delivered</p>
+          <p data-design-text-token="title-md" class="font-body text-title-md text-light-primary tabular-nums">Credit: ₹12,450</p>
+        </div>
+        <footer class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+          <button type="button" class="flex-1 bg-light-primary text-light-on-primary py-gutter-sm px-gutter-md rounded-md font-label text-label-lg">
+            <span data-design-text-token="label-lg">Approve Credit</span>
+          </button>
+          <button type="button" class="flex-1 bg-light-surface text-light-error border border-light-outline-variant py-gutter-sm px-gutter-md rounded-md font-label text-label-lg">
+            <span data-design-text-token="label-lg">Reject</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Claim 3 (Recently Approved) -->
+      <article class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm opacity-80">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Metro Office Supplies</h2>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">RET-2026-0409 · Approved today</p>
+          </div>
+          <span class="bg-light-success-container text-light-on-success-container px-gutter-sm py-0.5 rounded-full font-label text-label-sm">Approved</span>
+        </header>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">5× Surf Excel Bulk 10kg · ₹6,600 credited</p>
+      </article>
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin KPI Dashboard — Happy Mart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="77adcab4b5bf8b13===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-green': '#0B6E4F',
+        'accent-orange': '#F28C28',
+        'light-primary': '#0B6E4F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F4EB',
+        'light-on-primary-container': '#003826',
+        'light-secondary': '#F28C28',
+        'light-on-secondary': '#2F1500',
+        'light-secondary-container': '#FFEDE3',
+        'light-on-secondary-container': '#4D2600',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EDF2EE',
+        'light-surface-container-low': '#F8FEF9',
+        'light-surface-container': '#EDF2EE',
+        'light-surface-container-high': '#DEE4E0',
+        'light-on-surface': '#171D1B',
+        'light-on-surface-variant': '#424845',
+        'light-outline': '#727875',
+        'light-outline-variant': '#C2C8C4',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEA',
+        'light-on-error-container': '#690005',
+        'light-warning': '#B56100',
+        'light-on-warning': '#060606',
+        'light-warning-container': '#FFEDE3',
+        'light-on-warning-container': '#4D2600',
+        'light-success': '#0B6E4F',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#E8F4EB',
+        'light-on-success-container': '#003826',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col pb-12">
+    <!-- Contextual Admin Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#more-admin" aria-label="Back to Admin menu" class="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-light-surface-container text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Admin KPI Dashboard</h1>
+      </div>
+      <span data-component-id="badge-role-admin" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+        <span data-design-text-token="label-sm">Admin</span>
+      </span>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- KPI Summary Cards (2x2) -->
+      <section class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-xs h-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Monthly Revenue</span>
+          <p data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-primary tabular-nums">₹48.6L</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">+18.4% MoM</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-xs h-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Gross Margin</span>
+          <p data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface tabular-nums">16.8%</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">Target: 15.5%</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-xs h-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Fill Rate</span>
+          <p data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface tabular-nums">94.2%</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">312 / 331 orders</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-xs h-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Return Rate</span>
+          <p data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-secondary-container tabular-nums">1.9%</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">₹92,400 credited</span>
+        </article>
+      </section>
+
+      <!-- Weekly Sales Bar Chart -->
+      <section class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Weekly Wholesale Sales</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">B2B revenue in ₹ Lakhs</p>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">This Week</span>
+        </div>
+
+        <div class="grid grid-cols-7 items-end gap-gutter-sm h-40 pt-gutter-md border-b border-light-outline-variant pb-gutter-xs">
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">6.2</span>
+            <div class="w-full bg-light-primary rounded-t-sm h-[52%]"></div>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">7.8</span>
+            <div class="w-full bg-light-primary rounded-t-sm h-[65%]"></div>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">5.9</span>
+            <div class="w-full bg-light-primary rounded-t-sm h-[49%]"></div>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">9.4</span>
+            <div class="w-full bg-light-secondary rounded-t-sm h-[78%]"></div>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">8.1</span>
+            <div class="w-full bg-light-primary rounded-t-sm h-[68%]"></div>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">10.8</span>
+            <div class="w-full bg-light-secondary rounded-t-sm h-[90%]"></div>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">4.4</span>
+            <div class="w-full bg-light-primary-container rounded-t-sm h-[37%]"></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-7 text-center font-label text-label-sm text-light-on-surface-variant">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+      </section>
+
+      <!-- Regional Target Progress Bars -->
+      <section class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Regional Target Attainment</h2>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">West Zone (Pune &amp; Mumbai)</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums">₹21.4L / ₹24L (89%)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+            <div class="h-full bg-light-primary rounded-full w-[89%]"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">North Zone (Delhi NCR)</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-secondary-container tabular-nums">₹15.2L / ₹20L (76%)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+            <div class="h-full bg-light-secondary rounded-full w-[76%]"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">South Zone (Bengaluru)</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums">₹12.0L / ₹15L (80%)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+            <div class="h-full bg-light-primary rounded-full w-[80%]"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
