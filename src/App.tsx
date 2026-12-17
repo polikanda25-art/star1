@@ -53,8 +53,56 @@ const ADMIN_ONLY_ROUTES = new Set<AppRoute['name']>([
   'settings',
 ]);
 
+function readInitialLoginPortal(): UserRole {
+  try {
+    const pathname = window.location.pathname;
+    if (/^\/admin(?:\/|$|-login)/i.test(pathname)) return 'Admin';
+    if (/^\/user(?:\/|$|-login)/i.test(pathname)) return 'Service';
+    const param = new URLSearchParams(window.location.search).get('portal')?.trim().toLowerCase();
+    if (param === 'admin') return 'Admin';
+    if (param === 'user' || param === 'service') return 'Service';
+  } catch {
+    // ignore URL access errors
+  }
+  return 'Service';
+}
+
+function syncPortalInUrl(portal: UserRole): void {
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.set('portal', portal === 'Admin' ? 'admin' : 'user');
+    if (/^\/(?:admin|user)(?:-login)?\/?$/i.test(url.pathname)) {
+      url.pathname = '/';
+    }
+    window.history.replaceState({}, '', url.toString());
+  } catch {
+    // ignore history errors
+  }
+}
+
+function formatAuthError(err: unknown): string {
+  const code = typeof err === 'object' && err !== null && 'code' in err ? String((err as { code?: unknown }).code ?? '') : '';
+  if (code === 'auth/popup-closed-by-user') {
+    return 'Sign-in was cancelled before completing.';
+  }
+  if (code === 'auth/popup-blocked') {
+    return 'Your browser blocked the Google sign-in popup. Please allow popups for this site and try again.';
+  }
+  if (code === 'auth/cancelled-popup-request') {
+    return 'A sign-in window is already open. Please finish signing in there.';
+  }
+  if (code === 'auth/unauthorized-domain') {
+    return 'This website domain is not authorized yet. Add it in Firebase Console → Authentication → Settings → Authorized domains.';
+  }
+  if (code === 'auth/network-request-failed') {
+    return 'Network error during sign-in. Check your internet connection and try again.';
+  }
+  return err instanceof Error ? err.message : 'Google Sign-In failed. Please try again.';
+}
+
 function AppInner() {
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+  const [loginPortal, setLoginPortal] = useState<UserRole>(() => readInitialLoginPortal());
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [signingIn, setSigningIn] = useState(false);
@@ -166,8 +214,23 @@ function AppInner() {
     void loadSheet(accessToken, spreadsheetId);
   }, [accessToken, spreadsheetId, rawWorkspace, loadSheet]);
 
-  const handleSignIn = async () => {
+  const handlePortalChange = useCallback((portal: UserRole) => {
+    setLoginPortal(portal);
+    setAuthError(null);
+    setPreviewService(false);
+    setRoute((curr) =>
+      portal !== 'Admin' && ADMIN_ONLY_ROUTES.has(curr.name)
+        ? { name: 'home', tab: 'overview' }
+        : curr
+    );
+    syncPortalInUrl(portal);
+  }, []);
+
+  const handleSignIn = async (portal: UserRole) => {
     if (signingIn) return;
+    setLoginPortal(portal);
+    syncPortalInUrl(portal);
+    setPreviewService(false);
     setSigningIn(true);
     setAuthError(null);
     try {
@@ -179,8 +242,7 @@ function AppInner() {
       const saved = getSavedSpreadsheetId();
       if (saved) setSpreadsheetId(saved);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Google Sign-In failed. Please try again.';
-      setAuthError(msg);
+      setAuthError(formatAuthError(err));
     } finally {
       setSigningIn(false);
     }
@@ -188,6 +250,7 @@ function AppInner() {
 
   const handleSignOut = async () => {
     setPreviewService(false);
+    setAuthError(null);
     setRawWorkspace(null);
     setWorkspaceError(null);
     setAccessToken(null);
@@ -242,21 +305,40 @@ function AppInner() {
   }, [rawWorkspace, firebaseUser?.email]);
 
   const currentUser = access?.status === 'ok' ? access.user! : null;
+  const roleMismatch: 'not-admin' | 'is-admin' | null =
+    currentUser && loginPortal === 'Admin' && currentUser.role !== 'Admin'
+      ? 'not-admin'
+      : currentUser &&
+          loginPortal === 'Service' &&
+          currentUser.role === 'Admin' &&
+          !previewService
+        ? 'is-admin'
+        : null;
+
   const viewRole: UserRole =
-    currentUser?.role === 'Admin' && !previewService ? 'Admin' : 'Service';
+    currentUser?.role === 'Admin' && loginPortal === 'Admin' && !previewService
+      ? 'Admin'
+      : 'Service';
 
   const workspace = useMemo(() => {
-    if (!rawWorkspace || !currentUser) return null;
+    if (!rawWorkspace || !currentUser || roleMismatch) return null;
     return projectWorkspaceForRole(rawWorkspace, viewRole, currentUser.email);
-  }, [rawWorkspace, currentUser, viewRole]);
+  }, [rawWorkspace, currentUser, roleMismatch, viewRole]);
 
-  const navigate = useCallback((next: AppRoute) => {
-    setRoute((curr) => {
-      prevRouteRef.current = curr;
-      return next;
-    });
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, []);
+  const navigate = useCallback(
+    (next: AppRoute) => {
+      const safeNext =
+        viewRole !== 'Admin' && ADMIN_ONLY_ROUTES.has(next.name)
+          ? ({ name: 'home', tab: 'overview' } as AppRoute)
+          : next;
+      setRoute((curr) => {
+        prevRouteRef.current = curr;
+        return safeNext;
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    },
+    [viewRole]
+  );
 
   const handleBack = useCallback(() => {
     const prev = prevRouteRef.current;
@@ -272,18 +354,27 @@ function AppInner() {
   }, [route.name, navigate]);
 
   const toggleServicePreview = () => {
-    setPreviewService((prev) => {
-      const next = !prev;
-      if (next && ADMIN_ONLY_ROUTES.has(route.name)) {
-        navigate({ name: 'home', tab: 'overview' });
+    if (currentUser?.role !== 'Admin') return;
+    const next = !previewService;
+    setPreviewService(next);
+    if (next) {
+      if (ADMIN_ONLY_ROUTES.has(route.name)) {
+        setRoute({ name: 'home', tab: 'overview' });
       }
-      showToast(
-        next ? 'Previewing Field Service view.' : 'Returned to Admin view.',
-        'info'
-      );
-      return next;
-    });
+      showToast('Viewing User (Service) workspace.', 'info');
+    } else {
+      setLoginPortal('Admin');
+      syncPortalInUrl('Admin');
+      showToast('Returned to Admin workspace.', 'info');
+    }
   };
+
+  const handleContinueAsUser = useCallback(() => {
+    if (currentUser?.role !== 'Admin') return;
+    setPreviewService(true);
+    setRoute({ name: 'home', tab: 'overview' });
+    showToast('Opened User (Service) workspace.', 'info');
+  }, [currentUser?.role, showToast]);
 
   if (isCheckingAuth) {
     return (
@@ -299,7 +390,14 @@ function AppInner() {
   if (!firebaseUser || !accessToken) {
     return (
       <>
-        <LoginScreen onSignIn={handleSignIn} signingIn={signingIn} error={authError} />
+        <LoginScreen
+          portal={loginPortal}
+          onPortalChange={handlePortalChange}
+          onSignIn={handleSignIn}
+          signingIn={signingIn}
+          error={authError}
+          hasSavedSheet={Boolean(spreadsheetId)}
+        />
         <ToastBanner toast={toast} onDismiss={() => setToast(null)} />
       </>
     );
@@ -310,6 +408,7 @@ function AppInner() {
       <>
         <ConnectSheetScreen
           mode="connect"
+          loginPortal={loginPortal}
           signedInEmail={firebaseUser.email || ''}
           signedInName={firebaseUser.displayName || ''}
           token={accessToken}
@@ -319,6 +418,7 @@ function AppInner() {
           onSelectSheet={handleSelectSheet}
           onDisconnectSheet={handleDisconnectSheet}
           onRetry={handleRefresh}
+          onSwitchPortal={handlePortalChange}
           onSignOut={() => void handleSignOut()}
           onToast={showToast}
         />
@@ -346,6 +446,7 @@ function AppInner() {
       <>
         <ConnectSheetScreen
           mode="error"
+          loginPortal={loginPortal}
           signedInEmail={firebaseUser.email || ''}
           signedInName={firebaseUser.displayName || ''}
           token={accessToken}
@@ -355,6 +456,7 @@ function AppInner() {
           onSelectSheet={handleSelectSheet}
           onDisconnectSheet={handleDisconnectSheet}
           onRetry={handleRefresh}
+          onSwitchPortal={handlePortalChange}
           onSignOut={() => void handleSignOut()}
           onToast={showToast}
         />
@@ -368,6 +470,7 @@ function AppInner() {
       <>
         <ConnectSheetScreen
           mode="setup"
+          loginPortal={loginPortal}
           signedInEmail={firebaseUser.email || ''}
           signedInName={firebaseUser.displayName || ''}
           token={accessToken}
@@ -377,6 +480,32 @@ function AppInner() {
           onSelectSheet={handleSelectSheet}
           onDisconnectSheet={handleDisconnectSheet}
           onRetry={handleRefresh}
+          onSwitchPortal={handlePortalChange}
+          onSignOut={() => void handleSignOut()}
+          onToast={showToast}
+        />
+        <ToastBanner toast={toast} onDismiss={() => setToast(null)} />
+      </>
+    );
+  }
+
+  if (roleMismatch) {
+    return (
+      <>
+        <ConnectSheetScreen
+          mode="denied"
+          loginPortal={loginPortal}
+          signedInEmail={firebaseUser.email || ''}
+          signedInName={firebaseUser.displayName || ''}
+          token={accessToken}
+          spreadsheetId={spreadsheetId}
+          workspace={rawWorkspace}
+          deniedReason={roleMismatch}
+          onSelectSheet={handleSelectSheet}
+          onDisconnectSheet={handleDisconnectSheet}
+          onRetry={handleRefresh}
+          onSwitchPortal={handlePortalChange}
+          onContinueAsUser={roleMismatch === 'is-admin' ? handleContinueAsUser : undefined}
           onSignOut={() => void handleSignOut()}
           onToast={showToast}
         />
@@ -390,6 +519,7 @@ function AppInner() {
       <>
         <ConnectSheetScreen
           mode="denied"
+          loginPortal={loginPortal}
           signedInEmail={firebaseUser.email || ''}
           signedInName={firebaseUser.displayName || ''}
           token={accessToken}
@@ -399,6 +529,7 @@ function AppInner() {
           onSelectSheet={handleSelectSheet}
           onDisconnectSheet={handleDisconnectSheet}
           onRetry={handleRefresh}
+          onSwitchPortal={handlePortalChange}
           onSignOut={() => void handleSignOut()}
           onToast={showToast}
         />
@@ -605,6 +736,7 @@ function AppInner() {
             token={accessToken}
             onBack={handleBack}
             onRefresh={handleRefresh}
+            onOpenShare={() => setShareOpen(true)}
             onAuthExpired={() => handleAuthExpired()}
             onToast={showToast}
           />
@@ -640,6 +772,7 @@ function AppInner() {
       <ShareAppModal
         open={shareOpen}
         spreadsheetId={workspace.spreadsheetId}
+        canShareAdminLink={viewRole === 'Admin'}
         onClose={() => setShareOpen(false)}
         onToast={showToast}
       />

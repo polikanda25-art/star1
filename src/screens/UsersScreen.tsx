@@ -20,6 +20,7 @@ interface UsersScreenProps {
   token: string;
   onBack: () => void;
   onRefresh: () => Promise<void>;
+  onOpenShare: () => void;
   onAuthExpired: () => void;
   onToast: (message: string, tone?: 'success' | 'error' | 'info') => void;
 }
@@ -31,6 +32,7 @@ export function UsersScreen({
   token,
   onBack,
   onRefresh,
+  onOpenShare,
   onAuthExpired,
   onToast,
 }: UsersScreenProps) {
@@ -189,9 +191,20 @@ export function UsersScreen({
       />
 
       <main className="flex-1 px-gutter-lg lg:px-gutter-xl py-gutter-lg max-w-4xl mx-auto w-full flex flex-col gap-gutter-md">
-        <div className="bg-light-primary-container/50 border border-light-primary/30 rounded-lg p-gutter-md font-body text-body-md text-light-on-primary-container">
-          Staff must be listed here with <strong>active = TRUE</strong> AND have Editor access on the
-          shared Google Sheet file to sign in and submit orders.
+        <div className="bg-light-primary-container/50 border border-light-primary/30 rounded-lg p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <p className="font-body text-body-md text-light-on-primary-container">
+            Add users here with <strong>active = TRUE</strong> (role <strong>Service</strong> for
+            User Login or <strong>Admin</strong> for Admin Login) and share the Google Sheet with
+            them as Editor.
+          </p>
+          <button
+            type="button"
+            onClick={onOpenShare}
+            className="inline-flex items-center justify-center gap-gutter-xs border border-light-primary bg-light-surface text-light-primary px-gutter-md py-gutter-sm rounded-md font-label text-label-md hover:bg-light-primary-container whitespace-nowrap shrink-0"
+          >
+            <Icon name="qr_code_2" className="text-[18px]" />
+            <span>Share User Login</span>
+          </button>
         </div>
 
         {workspace.users.length === 0 ? (

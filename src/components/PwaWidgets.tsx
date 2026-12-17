@@ -122,27 +122,45 @@ export function OfflineBanner() {
 export function ShareAppModal({
   open,
   spreadsheetId,
+  canShareAdminLink = false,
   onClose,
   onToast,
 }: {
   open: boolean;
   spreadsheetId?: string | null;
+  canShareAdminLink?: boolean;
   onClose: () => void;
   onToast: (message: string, tone?: 'success' | 'error' | 'info') => void;
 }) {
+  const isAiStudioDevHost =
+    typeof window !== 'undefined' && window.location.hostname.startsWith('ais-dev-');
   const [includeSheet, setIncludeSheet] = useState(Boolean(spreadsheetId));
-  const [useSharedUrl, setUseSharedUrl] = useState(true);
+  const [useSharedUrl, setUseSharedUrl] = useState(isAiStudioDevHost);
+  const [targetPortal, setTargetPortal] = useState<'user' | 'admin'>('user');
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [qrError, setQrError] = useState<string | null>(null);
 
-  const baseUrl = useSharedUrl
-    ? SHARED_APP_URL
-    : typeof window !== 'undefined'
-      ? window.location.origin
-      : SHARED_APP_URL;
+  useEffect(() => {
+    if (!canShareAdminLink && targetPortal === 'admin') {
+      setTargetPortal('user');
+    }
+  }, [canShareAdminLink, targetPortal]);
 
-  const shareUrl =
-    includeSheet && spreadsheetId ? `${baseUrl}/?sheet=${encodeURIComponent(spreadsheetId)}` : baseUrl;
+  const baseUrl =
+    isAiStudioDevHost && useSharedUrl
+      ? SHARED_APP_URL
+      : typeof window !== 'undefined'
+        ? window.location.origin
+        : SHARED_APP_URL;
+
+  const shareUrl = (() => {
+    const params = new URLSearchParams();
+    params.set('portal', canShareAdminLink ? targetPortal : 'user');
+    if (includeSheet && spreadsheetId) {
+      params.set('sheet', spreadsheetId);
+    }
+    return `${baseUrl}/?${params.toString()}`;
+  })();
 
   useEffect(() => {
     if (!open) return;
@@ -231,31 +249,64 @@ export function ShareAppModal({
           )}
         </div>
 
-        <div className="flex flex-col gap-gutter-xs">
-          <div className="flex items-center gap-gutter-sm">
-            <button
-              type="button"
-              onClick={() => setUseSharedUrl(true)}
-              className={`flex-1 py-1.5 rounded-md font-label text-label-md border ${
-                useSharedUrl
-                  ? 'bg-light-primary-container text-light-on-primary-container border-light-primary'
-                  : 'bg-light-surface text-light-on-surface-variant border-light-outline-variant'
-              }`}
-            >
-              Shared URL
-            </button>
-            <button
-              type="button"
-              onClick={() => setUseSharedUrl(false)}
-              className={`flex-1 py-1.5 rounded-md font-label text-label-md border ${
-                !useSharedUrl
-                  ? 'bg-light-primary-container text-light-on-primary-container border-light-primary'
-                  : 'bg-light-surface text-light-on-surface-variant border-light-outline-variant'
-              }`}
-            >
-              Current URL
-            </button>
-          </div>
+        <div className="flex flex-col gap-gutter-sm">
+          {canShareAdminLink && (
+            <div className="flex flex-col gap-gutter-xs">
+              <span className="font-label text-label-sm text-light-on-surface-variant">
+                Login portal link
+              </span>
+              <div className="grid grid-cols-2 gap-1 p-1 rounded-md bg-light-surface-container">
+                <button
+                  type="button"
+                  onClick={() => setTargetPortal('user')}
+                  className={`py-1.5 rounded-sm font-label text-label-md transition-colors whitespace-nowrap ${
+                    targetPortal === 'user'
+                      ? 'bg-light-surface text-light-on-surface shadow-sm'
+                      : 'text-light-on-surface-variant hover:text-light-on-surface'
+                  }`}
+                >
+                  User Login
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTargetPortal('admin')}
+                  className={`py-1.5 rounded-sm font-label text-label-md transition-colors whitespace-nowrap ${
+                    targetPortal === 'admin'
+                      ? 'bg-light-primary text-light-on-primary shadow-sm'
+                      : 'text-light-on-surface-variant hover:text-light-on-surface'
+                  }`}
+                >
+                  Admin Login
+                </button>
+              </div>
+            </div>
+          )}
+          {isAiStudioDevHost && (
+            <div className="flex items-center gap-gutter-sm">
+              <button
+                type="button"
+                onClick={() => setUseSharedUrl(true)}
+                className={`flex-1 py-1.5 rounded-md font-label text-label-md border ${
+                  useSharedUrl
+                    ? 'bg-light-primary-container text-light-on-primary-container border-light-primary'
+                    : 'bg-light-surface text-light-on-surface-variant border-light-outline-variant'
+                }`}
+              >
+                Shared URL
+              </button>
+              <button
+                type="button"
+                onClick={() => setUseSharedUrl(false)}
+                className={`flex-1 py-1.5 rounded-md font-label text-label-md border ${
+                  !useSharedUrl
+                    ? 'bg-light-primary-container text-light-on-primary-container border-light-primary'
+                    : 'bg-light-surface text-light-on-surface-variant border-light-outline-variant'
+                }`}
+              >
+                Current URL
+              </button>
+            </div>
+          )}
           {spreadsheetId && (
             <label className="flex items-center gap-gutter-sm pt-1 cursor-pointer">
               <input

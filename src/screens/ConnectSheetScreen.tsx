@@ -10,26 +10,30 @@ import {
   type SetupDatabaseResult,
 } from '../lib/sheetsApi';
 import { extractSpreadsheetId, isValidEmail } from '../lib/validation';
-import type { WorkspaceData } from '../types';
+import type { UserRole, WorkspaceData } from '../types';
 
 interface ConnectSheetScreenProps {
   mode: 'connect' | 'setup' | 'denied' | 'error';
+  loginPortal: UserRole;
   signedInEmail: string;
   signedInName: string;
   token: string;
   spreadsheetId: string | null;
   workspace: WorkspaceData | null;
-  deniedReason?: 'missing' | 'inactive';
+  deniedReason?: 'missing' | 'inactive' | 'not-admin' | 'is-admin';
   errorMessage?: string | null;
   onSelectSheet: (spreadsheetId: string) => Promise<void>;
   onDisconnectSheet: () => void;
   onRetry: () => Promise<void>;
+  onSwitchPortal: (portal: UserRole) => void;
+  onContinueAsUser?: () => void;
   onSignOut: () => void;
   onToast: (message: string, tone?: 'success' | 'error' | 'info') => void;
 }
 
 export function ConnectSheetScreen({
   mode,
+  loginPortal,
   signedInEmail,
   signedInName,
   token,
@@ -40,9 +44,12 @@ export function ConnectSheetScreen({
   onSelectSheet,
   onDisconnectSheet,
   onRetry,
+  onSwitchPortal,
+  onContinueAsUser,
   onSignOut,
   onToast,
 }: ConnectSheetScreenProps) {
+  const isAdminPortal = loginPortal === 'Admin';
   const confirm = useConfirm();
   const isOnline = useOnlineStatus();
   const [sheetInput, setSheetInput] = useState(spreadsheetId ?? '');
@@ -150,8 +157,18 @@ export function ConnectSheetScreen({
       <header className="bg-light-surface border-b border-light-outline-variant px-gutter-lg h-14 flex items-center justify-between gap-gutter-sm">
         <div className="flex items-center gap-gutter-sm min-w-0">
           <HappyMartLogo size="sm" />
-          <span className="font-headline text-title-md text-light-on-surface truncate">
+          <span className="font-headline text-title-md text-light-on-surface whitespace-nowrap">
             Happy Mart
+          </span>
+          <span aria-hidden="true" className="hidden sm:inline text-light-outline-variant">
+            ·
+          </span>
+          <span
+            className={`hidden sm:inline font-label text-label-md whitespace-nowrap ${
+              isAdminPortal ? 'text-light-primary' : 'text-light-warning'
+            }`}
+          >
+            {isAdminPortal ? 'Admin Login' : 'User Login'}
           </span>
         </div>
         <div className="flex items-center gap-gutter-sm min-w-0">
@@ -174,15 +191,20 @@ export function ConnectSheetScreen({
           {mode === 'connect' && (
             <>
               <div className="flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
-                  Step 1 · Database
+                <span
+                  className={`font-label text-label-md ${
+                    isAdminPortal ? 'text-light-primary' : 'text-light-warning'
+                  }`}
+                >
+                  {isAdminPortal ? 'Admin Setup · Step 1' : 'User Workspace'}
                 </span>
                 <h1 className="font-headline text-headline-lg-mobile text-light-on-surface">
-                  Connect your Google Sheet
+                  {isAdminPortal ? 'Connect your Google Sheet' : 'Join your company workspace'}
                 </h1>
                 <p className="font-body text-body-md text-light-on-surface-variant">
-                  Paste the URL of an existing Google Sheet you can edit, or create a brand-new Happy
-                  Mart spreadsheet automatically.
+                  {isAdminPortal
+                    ? 'Paste the URL of an existing Google Sheet you can edit, or create a brand-new Happy Mart spreadsheet automatically.'
+                    : 'Paste the Google Sheet URL or ID shared by your Happy Mart Admin (or scan the User Login QR code from your Admin to skip this step).'}
                 </p>
               </div>
 
@@ -214,33 +236,102 @@ export function ConnectSheetScreen({
                   className="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary py-gutter-md rounded-md font-label text-label-lg hover:opacity-90 disabled:opacity-50"
                 >
                   <Icon name="table_view" className="text-[20px]" />
-                  <span>{busy ? 'Connecting…' : 'Connect Existing Sheet'}</span>
+                  <span>
+                    {busy
+                      ? 'Connecting…'
+                      : isAdminPortal
+                        ? 'Connect Existing Sheet'
+                        : 'Open Company Sheet'}
+                  </span>
                 </button>
               </form>
 
-              <div className="flex items-center gap-gutter-md">
-                <div className="flex-1 h-px bg-light-outline-variant" />
-                <span className="font-label text-label-sm text-light-outline">OR</span>
-                <div className="flex-1 h-px bg-light-outline-variant" />
-              </div>
+              {isAdminPortal ? (
+                <>
+                  <div className="flex items-center gap-gutter-md">
+                    <div className="flex-1 h-px bg-light-outline-variant" />
+                    <span className="font-label text-label-sm text-light-outline">or</span>
+                    <div className="flex-1 h-px bg-light-outline-variant" />
+                  </div>
 
+                  <button
+                    type="button"
+                    disabled={busy || !isOnline}
+                    onClick={() => void handleCreateNew()}
+                    className="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-surface text-light-primary border border-light-primary py-gutter-md rounded-md font-label text-label-lg hover:bg-light-primary-container disabled:opacity-50"
+                  >
+                    <Icon name="add_circle" className="text-[20px]" />
+                    <span>Create New Happy Mart Sheet</span>
+                  </button>
+                </>
+              ) : (
+                <div className="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs text-center">
+                  <p className="font-body text-label-md text-light-on-surface-variant">
+                    Need access? Ask your Admin to share the Google Sheet with Editor access and add{' '}
+                    <strong className="text-light-on-surface break-all">{signedInEmail}</strong> to
+                    the Users tab.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => onSwitchPortal('Admin')}
+                    className="font-label text-label-md text-light-primary hover:underline self-center"
+                  >
+                    Setting up a new sheet as Admin? Switch to Admin Login
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+
+          {mode === 'setup' && !isAdminPortal && (
+            <>
+              <div className="w-12 h-12 rounded-full bg-light-warning-container text-light-on-warning-container flex items-center justify-center">
+                <Icon name="hourglass_top" className="text-[26px]" />
+              </div>
+              <div className="flex flex-col gap-gutter-xs">
+                <h1 className="font-headline text-headline-lg-mobile text-light-on-surface">
+                  Workspace not set up yet
+                </h1>
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  <strong className="text-light-on-surface">
+                    {workspace?.spreadsheetTitle || 'This Google Sheet'}
+                  </strong>{' '}
+                  does not have a Happy Mart <strong>Users</strong> tab yet. Ask your Admin to sign
+                  in through <strong>Admin Login</strong> and run <strong>Set Up Database</strong>.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-gutter-sm">
+                <button
+                  type="button"
+                  disabled={busy || !isOnline}
+                  onClick={() => void onRetry()}
+                  className="flex-1 bg-light-primary text-light-on-primary py-gutter-md rounded-md font-label text-label-lg hover:opacity-90"
+                >
+                  Check Again
+                </button>
+                <button
+                  type="button"
+                  onClick={onDisconnectSheet}
+                  className="flex-1 border border-light-outline-variant bg-light-surface text-light-on-surface py-gutter-md rounded-md font-label text-label-lg hover:bg-light-surface-container"
+                >
+                  Change Sheet
+                </button>
+              </div>
               <button
                 type="button"
-                disabled={busy || !isOnline}
-                onClick={() => void handleCreateNew()}
-                className="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-surface text-light-primary border border-light-primary py-gutter-md rounded-md font-label text-label-lg hover:bg-light-primary-container disabled:opacity-50"
+                onClick={() => onSwitchPortal('Admin')}
+                className="text-center font-label text-label-md text-light-primary hover:underline"
               >
-                <Icon name="add_circle" className="text-[20px]" />
-                <span>Create New Happy Mart Sheet</span>
+                Are you the Admin? Switch to Admin Login
               </button>
             </>
           )}
 
-          {mode === 'setup' && (
+          {mode === 'setup' && isAdminPortal && (
             <>
               <div className="flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
-                  Step 2 · Initialize Tabs
+                <span className="font-label text-label-md text-light-primary">
+                  Admin Setup · Step 2
                 </span>
                 <h1 className="font-headline text-headline-lg-mobile text-light-on-surface">
                   Set Up Database
@@ -316,7 +407,86 @@ export function ConnectSheetScreen({
             </>
           )}
 
-          {mode === 'denied' && (
+          {mode === 'denied' && deniedReason === 'not-admin' && (
+            <>
+              <div className="w-12 h-12 rounded-full bg-light-warning-container text-light-on-warning-container flex items-center justify-center">
+                <Icon name="lock" className="text-[26px]" />
+              </div>
+              <div className="flex flex-col gap-gutter-xs">
+                <h1 className="font-headline text-headline-lg-mobile text-light-on-surface">
+                  Admin access required
+                </h1>
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  You signed in as{' '}
+                  <strong className="text-light-on-surface break-all">{signedInEmail}</strong>,
+                  which is registered as a <strong>User (Service)</strong> account—not an Admin.
+                  Continue to the User Portal below, or sign out to use an Admin Google account.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-gutter-sm">
+                <button
+                  type="button"
+                  onClick={() => onSwitchPortal('Service')}
+                  className="flex-1 bg-light-primary text-light-on-primary py-gutter-md rounded-md font-label text-label-lg hover:opacity-90"
+                >
+                  Open User Portal
+                </button>
+                <button
+                  type="button"
+                  onClick={onSignOut}
+                  className="flex-1 border border-light-outline-variant bg-light-surface text-light-on-surface py-gutter-md rounded-md font-label text-label-lg hover:bg-light-surface-container"
+                >
+                  Switch Account
+                </button>
+              </div>
+            </>
+          )}
+
+          {mode === 'denied' && deniedReason === 'is-admin' && (
+            <>
+              <div className="w-12 h-12 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center">
+                <Icon name="admin_panel_settings" className="text-[26px]" />
+              </div>
+              <div className="flex flex-col gap-gutter-xs">
+                <h1 className="font-headline text-headline-lg-mobile text-light-on-surface">
+                  Admin account signed in
+                </h1>
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  <strong className="text-light-on-surface break-all">{signedInEmail}</strong> has{' '}
+                  <strong>Admin</strong> permissions in{' '}
+                  <strong>{workspace?.spreadsheetTitle || 'this workspace'}</strong>. Choose whether
+                  to open the full Admin workspace or continue in the restricted User view.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-gutter-sm">
+                <button
+                  type="button"
+                  onClick={() => onSwitchPortal('Admin')}
+                  className="flex-1 bg-light-primary text-light-on-primary py-gutter-md rounded-md font-label text-label-lg hover:opacity-90"
+                >
+                  Open Admin Workspace
+                </button>
+                {onContinueAsUser && (
+                  <button
+                    type="button"
+                    onClick={onContinueAsUser}
+                    className="flex-1 border border-light-outline-variant bg-light-surface text-light-on-surface py-gutter-md rounded-md font-label text-label-lg hover:bg-light-surface-container"
+                  >
+                    Continue as User
+                  </button>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={onSignOut}
+                className="text-center font-label text-label-md text-light-on-surface-variant hover:text-light-primary underline"
+              >
+                Sign out and choose a different Google account
+              </button>
+            </>
+          )}
+
+          {mode === 'denied' && deniedReason !== 'not-admin' && deniedReason !== 'is-admin' && (
             <>
               <div className="w-12 h-12 rounded-full bg-light-error-container text-light-error flex items-center justify-center">
                 <Icon name="block" className="text-[26px]" />
@@ -328,20 +498,23 @@ export function ConnectSheetScreen({
                 <p className="font-body text-body-md text-light-on-surface-variant">
                   {deniedReason === 'inactive' ? (
                     <>
-                      Your account (<strong className="text-light-on-surface">{signedInEmail}</strong>
-                      ) is marked <strong className="text-light-error">inactive</strong> in the{' '}
+                      Your account (
+                      <strong className="text-light-on-surface break-all">{signedInEmail}</strong>) is
+                      marked <strong className="text-light-error">inactive</strong> in the{' '}
                       <strong>Users</strong> tab of{' '}
                       <strong>{workspace?.spreadsheetTitle || 'this sheet'}</strong>.
                     </>
                   ) : (
                     <>
-                      Your account (<strong className="text-light-on-surface">{signedInEmail}</strong>
-                      ) is not listed in the <strong>Users</strong> tab of{' '}
+                      Your account (
+                      <strong className="text-light-on-surface break-all">{signedInEmail}</strong>) is
+                      not listed in the <strong>Users</strong> tab of{' '}
                       <strong>{workspace?.spreadsheetTitle || 'this sheet'}</strong>.
                     </>
                   )}{' '}
                   Ask a Happy Mart Admin to add or activate your Gmail address with{' '}
-                  <code>active = TRUE</code>, then refresh.
+                  <code>active = TRUE</code> and role{' '}
+                  <strong>{isAdminPortal ? 'Admin' : 'Service'}</strong>, then tap Check Again.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row gap-gutter-sm">
